@@ -749,6 +749,11 @@ public class PDFView extends RelativeLayout {
 
     /** Called when the PDF is loaded */
     void loadComplete(PdfFile pdfFile) {
+        //The below "If" condition is added as part of fixing ON-11409
+        if (renderingHandlerThread == null) {
+            return; // only skip when truly invalid
+        }
+        
         state = State.LOADED;
 
         this.pdfFile = pdfFile;
