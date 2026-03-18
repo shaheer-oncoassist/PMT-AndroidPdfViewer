@@ -57,6 +57,11 @@ android {
         abortOnError false
     }
 
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
 }
 
 dependencies {
@@ -67,8 +72,8 @@ dependencies {
 afterEvaluate {
     publishing {
         publications {
-            release(MavenPublication) {
-                from components.release
+            create("release", MavenPublication) {
+                from components.findByName("release")
                 groupId = project.findProperty("group") ?: "com.github.shaheer-oncoassist"
                 artifactId = "android-pdf-viewer"
                 version = project.findProperty("version") ?: "local"
