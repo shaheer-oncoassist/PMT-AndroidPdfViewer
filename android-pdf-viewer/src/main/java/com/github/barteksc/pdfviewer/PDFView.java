@@ -753,7 +753,7 @@ public class PDFView extends RelativeLayout {
         if (renderingHandlerThread == null) {
             return; // only skip when truly invalid
         }
-        
+
         state = State.LOADED;
 
         this.pdfFile = pdfFile;
